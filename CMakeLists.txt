@@ -33,6 +33,15 @@ find_package(Python 3.10
 # Import nanobind through CMake's find_package mechanism
 find_package(nanobind 3.1 CONFIG REQUIRED)
 
+include(FetchContent)
+FetchContent_Declare(eigen
+  URL https://gitlab.com/libeigen/eigen/-/archive/5.0.1/eigen-5.0.1.tar.gz
+  URL_HASH SHA256=e9c326dc8c05cd1e044c71f30f1b2e34a6161a3b6ecf445d56b53ff1669e3dec
+  # Use Eigen's headers without configuring its build or installing its targets.
+  SOURCE_SUBDIR Eigen
+)
+FetchContent_MakeAvailable(eigen)
+
 # We are now ready to compile the actual extension module
 nanobind_add_module(
   # Name of the extension
@@ -55,15 +64,19 @@ nanobind_add_module(
   src/${SKBUILD_PROJECT_NAME}_ext.cpp
   src/fixed_dimensional_encoding.cpp
 )
-target_include_directories(${SKBUILD_PROJECT_NAME}_ext
-  PRIVATE
-    ${PROJECT_SOURCE_DIR}
-)
+target_include_directories(${SKBUILD_PROJECT_NAME}_ext SYSTEM PRIVATE "${eigen_SOURCE_DIR}")
 target_compile_features(${SKBUILD_PROJECT_NAME}_ext PRIVATE cxx_std_20)
 set_target_properties(${SKBUILD_PROJECT_NAME}_ext PROPERTIES CXX_EXTENSIONS OFF)
 
 # Install directive for scikit-build-core
 install(TARGETS ${SKBUILD_PROJECT_NAME}_ext LIBRARY DESTINATION ${SKBUILD_PROJECT_NAME})
+install(FILES
+  "${eigen_SOURCE_DIR}/COPYING.APACHE"
+  "${eigen_SOURCE_DIR}/COPYING.BSD"
+  "${eigen_SOURCE_DIR}/COPYING.MINPACK"
+  "${eigen_SOURCE_DIR}/COPYING.MPL2"
+  "${eigen_SOURCE_DIR}/COPYING.README"
+  DESTINATION ${SKBUILD_PROJECT_NAME}/licenses/eigen)
 
 nanobind_add_stub(
   ${SKBUILD_PROJECT_NAME}_ext_stub

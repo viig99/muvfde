@@ -15,6 +15,13 @@ python -m pip install --upgrade muvfde
 
 The build matrix covers standard CPython 3.10–3.15. The release workflow builds x86-64 Linux wheels for glibc and musl. Source builds require a C++20 compiler, and pip installs the build dependencies, including CMake 4.4.5 or newer and nanobind 3.1 or newer. NumPy is installed as a runtime dependency.
 
+Source builds download a checksum-pinned Eigen 5.0.1 archive from GitLab. For an offline build with the Python build dependencies already installed, point CMake at the extracted Eigen release. Wheels include the compiled extension and require no Eigen download. [Eigen releases](https://gitlab.com/libeigen/eigen/-/releases)
+
+```sh
+python -m pip install --no-build-isolation \
+  -Ccmake.define.FETCHCONTENT_SOURCE_DIR_EIGEN=/absolute/path/to/eigen-5.0.1 .
+```
+
 ## Encode a query and a document
 
 Pass a two-dimensional NumPy array of finite `float32` values with shape `(num_tokens, embedding_dim)`. Each output is a one-dimensional NumPy `float32` array. Use token embeddings from the same model and keep the dimensionality, seed, and sketch settings aligned between queries and documents.

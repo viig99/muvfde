@@ -14,4 +14,4 @@ Mean-centering subtracts the corpus-wide mean document token vector from both qu
 
 The centered FDE recovered 72.4% of the MaxSim top ten at depth 100. Reranking those candidates recovered 90.8% of full-corpus MaxSim nDCG@10 in this run. This benchmark measures ranking quality using exhaustive FDE dot products and reuses exact MaxSim scores for reranking.
 
-Run `python integeration_test/benchmark.py --device cuda --candidates 100` after installing the benchmark requirements. The measured run used the MuvFDE 0.0.10 development build, Python 3.13.15, Sentence Transformers 6.3.0, Transformers 5.24.1, and PyTorch 2.14.1 with an NVIDIA RTX 5070 Ti.
+Run `python integeration_test/benchmark.py --device cuda --candidates 100` after installing the benchmark requirements. The December 2, 2026 run regenerated all token embeddings and scores with the MuvFDE 0.0.11 development build using Eigen 5.0.1. It used Python 3.13.15, Sentence Transformers 6.3.0, Transformers 5.24.1, and PyTorch 2.14.1 with an NVIDIA RTX 5070 Ti. All displayed metrics matched the 0.0.10 run at the reported precision.

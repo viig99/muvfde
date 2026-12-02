@@ -18,6 +18,8 @@ The Google source can divide by zero when an empty document is averaged with zer
 
 The projection and partition formulas match for valid inputs. Sparse summation can change float32 rounding. C++ standard libraries may produce different random-distribution samples even with the same seed. Use a consistent encoder build and config for both sides of a persisted index.
 
+The upgrade from Eigen 3.4-rc1 in MuvFDE 0.0.10 to Eigen 5.0.1 produced bit-for-bit identical encodings in 288 local comparisons covering query sums, document averages and fill, identity and AMS projection, CountSketch, and both C- and Fortran-contiguous inputs.
+
 ## Rust and Weaviate
 
 | Implementation | Hashing and projection | Aggregation and output |
